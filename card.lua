@@ -25,16 +25,19 @@ function Card:new(value)
         self.rank = 14
     else
         self.isJoker = false
-        self.suit = value // 13 + 1
+        self.suit = math.floor(value / 13) + 1
         self.rank = value % 13 + 1
     end
 end
 
+---转换为字符串
 function Card:__tostring()
+    -- 如果是红色牌要加颜色，如果是黑色牌要加颜色
     if self.isJoker then
-        return self.rank == 14 and "小王" or "大王"
+        -- 红底白字 
+        return self.rank == 14 and "小王" or "\27[41;37m大王\27[0m"
     else
-        return string.format("%s%s", SUITS[self.suit], RANKS[self.rank])
+        return string.format("\27[41;37m%s%s\27[0m", SUITS[self.suit], RANKS[self.rank])
     end
 end
 
@@ -53,7 +56,7 @@ function Card.compare(c1, c2)
         if c1.suit == c2.suit then
             return c1.rank - c2.rank > 0
         else
-            return c1.suit - c2.suit > 0
+            return c1.suit - c2.suit < 0
         end
     end
 end
