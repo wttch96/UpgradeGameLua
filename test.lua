@@ -146,6 +146,9 @@ function Game:run_round()
     
     -- 开始25轮出牌
     for round = 1, 25 do
+        -- 清理终端
+        os.execute("clear")
+        print(colors.bg_green .. "当前主花色: " .. Game.trump_suit .. " 级牌: " .. Game.trump_rank .. colors.reset)
         print(string.format("\n%s--- 第 %d 轮 (当前得分: %d) ---%s", colors.bg_green, round, self.collected_points, colors.reset))
         local trick = {}
         local lead_suit = nil

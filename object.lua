@@ -1,21 +1,23 @@
---
--- classic
---
--- Copyright (c) 2014, rxi
---
--- This module is free software; you can redistribute it and/or modify it under
--- the terms of the MIT license. See LICENSE for details.
---
 
-
-local Object = {}
+---@class Object
+Object = {}
+---让查找去 Object 表中查找
 Object.__index = Object
 
 
+---空函数，让子类实现
 function Object:new()
 end
 
+---新建一个对象
+function Object:__call(...)
+  local obj = setmetatable({}, self)
+  obj:new(...)
+  return obj
+end
 
+
+--- 扩展一个类
 function Object:extend()
   local cls = {}
   for k, v in pairs(self) do
@@ -30,6 +32,7 @@ function Object:extend()
 end
 
 
+--- Mixin 一个或多个类，多继承
 function Object:implement(...)
   for _, cls in pairs({...}) do
     for k, v in pairs(cls) do
@@ -41,6 +44,7 @@ function Object:implement(...)
 end
 
 
+---判断一个对象是否是某个类的实例，或者某个类的子类的实例
 function Object:is(T)
   local mt = getmetatable(self)
   while mt do
@@ -57,12 +61,3 @@ function Object:__tostring()
   return "Object"
 end
 
-
-function Object:__call(...)
-  local obj = setmetatable({}, self)
-  obj:new(...)
-  return obj
-end
-
-
-return Object
